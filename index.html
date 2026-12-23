@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khushal Sharma — Digital Marketing, Video Production &amp; Team Management</title>
+  <meta name="description" content="Personal portfolio of Khushal Sharma — full-time digital marketing specialist, promotional video director, editor, and creative team manager." />
+  <style>
+    :root {
+      --bg: #0a090a;
+      --bg-soft: #111012;
+      --surface: #151316;
+      --surface-elev: #1b181c;
+      --border: rgba(245, 242, 236, 0.09);
+      --border-strong: rgba(201, 164, 92, 0.32);
+      --text: #f5f2ec;
+      --text-muted: #a39c93;
+      --text-dim: #736d66;
+      --gold: #c9a45c;
+      --gold-hover: #d8b774;
+      --gold-soft: rgba(201, 164, 92, 0.12);
+      --burgundy: #5e1d28;
+      --burgundy-soft: rgba(94, 29, 40, 0.32);
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --max-w: 1180px;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse 68% 42% at 82% 8%, rgba(94, 29, 40, 0.24), transparent 64%),
+        radial-gradient(ellipse 52% 38% at 12% 72%, rgba(94, 29, 40, 0.12), transparent 68%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-w));
+      margin-inline: auto;
+    }
+
+    /* Subtle filmic grain texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.025;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.55px, transparent 0.55px);
+      background-size: 4px 4px;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 1rem;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 56ch;
+      margin: 0.9rem 0 0;
+    }
+
+    section {
+      padding: clamp(68px, 9vw, 118px) 0;
+    }
+
+    /* Header */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background 0.35s var(--ease), border-color 0.35s var(--ease), backdrop-filter 0.35s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-wrap.scrolled {
+      background: rgba(10, 9, 10, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(145deg, var(--burgundy-soft), rgba(20, 18, 21, 0.9));
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+
+    .brand-name {
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      transition: color 0.25s var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      padding: 9px 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      color: var(--gold) !important;
+      font-size: 0.82rem !important;
+      font-weight: 500;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease) !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: #0b0a0a !important;
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      place-items: center;
+      padding: 0;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: rgba(12, 11, 13, 0.98);
+      padding: 18px 20px 26px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 12px 0;
+      font-size: 1rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .mobile-drawer a:last-child {
+      border-bottom: none;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(42px, 6vw, 76px) 0 clamp(60px, 8vw, 102px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+      gap: clamp(36px, 6vw, 78px);
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(3rem, 6.8vw, 5.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .hero-copy {
+      margin: 1.55rem 0 0;
+      font-size: clamp(1rem, 1.35vw, 1.14rem);
+      color: var(--text-muted);
+      max-width: 50ch;
+      line-height: 1.68;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 2.15rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0b0a0a;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 2.9rem;
+      padding-top: 1.7rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      letter-spacing: 0.02em;
+    }
+
+    /* Portrait frame */
+    .portrait-wrap {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+      justify-self: end;
+    }
+
+    .portrait-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4.15;
+      background: #230d12;
+      border: 1px solid rgba(201, 164, 92, 0.2);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.62);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      filter: contrast(1.04) saturate(1.03);
+    }
+
+    .portrait-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 9, 10, 0.06) 0%,
+        transparent 45%,
+        rgba(10, 9, 10, 0.68) 100%
+      );
+      pointer-events: none;
+    }
+
+    .portrait-caption {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .portrait-caption strong {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.2rem;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .portrait-caption span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 3px;
+    }
+
+    /* Discipline ribbon */
+    .ribbon {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 16, 18, 0.65);
+      overflow: hidden;
+      padding: 18px 0;
+    }
+
+    .ribbon-track {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+
+    .ribbon:hover .ribbon-track {
+      animation-play-state: paused;
+    }
+
+    .ribbon-item {
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .ribbon-item::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.75;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(32px, 6vw, 84px);
+      align-items: start;
+    }
+
+    .about-text p {
+      margin: 0 0 1.2rem;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.76;
+    }
+
+    .about-text p:first-child {
+      color: var(--text);
+      font-size: 1.12rem;
+    }
+
+    .focus-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 1.8rem;
+    }
+
+    .tag {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Services */
+    .services-section {
+      background: linear-gradient(180deg, transparent, rgba(21, 19, 22, 0.6) 18%, rgba(21, 19, 22, 0.6) 82%, transparent);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: clamp(36px, 5vw, 56px);
+    }
+
+    .services-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 72px minmax(200px, 0.85fr) minmax(0, 1.4fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: clamp(24px, 3.2vw, 34px) 12px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+
+    .service-row:hover {
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom-color: rgba(201, 164, 92, 0.28);
+    }
+
+    .service-num {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    .service-name {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      margin: 0;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .service-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .service-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .service-row:hover .service-arrow {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    /* Portfolio Showcase */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0a090a;
+      font-weight: 600;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(22px, 3vw, 34px);
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(201, 164, 92, 0.36);
+    }
+
+    .work-card.hidden {
+      display: none;
+    }
+
+    .work-img {
+      aspect-ratio: 16 / 9.4;
+      overflow: hidden;
+      background: #141215;
+    }
+
+    .work-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease);
+    }
+
+    .work-card:hover .work-img img {
+      transform: scale(1.045);
+    }
+
+    .work-body {
+      padding: 22px 24px 26px;
+    }
+
+    .work-cat {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .work-body h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.45rem;
+      margin: 0 0 8px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .work-body p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .work-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text);
+      letter-spacing: 0.04em;
+    }
+
+    .work-card:hover .work-link {
+      color: var(--gold);
+    }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 44px;
+    }
+
+    .process-step {
+      padding-top: 22px;
+      border-top: 1px solid rgba(201, 164, 92, 0.35);
+    }
+
+    .step-index {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .process-step h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.25rem;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .process-step p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    /* Contact */
+    .contact-card {
+      background:
+        radial-gradient(ellipse 65% 80% at 0% 0%, rgba(94, 29, 40, 0.28), transparent 60%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(28px, 5vw, 58px);
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: start;
+    }
+
+    .contact-details {
+      margin-top: 2rem;
+      display: grid;
+      gap: 16px;
+    }
+
+    .detail-row {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-row small {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .detail-row span {
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .form-note {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      margin-top: 12px;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(10, 9, 10, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 13px 15px;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.25s var(--ease);
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 112px;
+    }
+
+    .service-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(10, 9, 10, 0.5);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .chip-btn.selected {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .form-feedback {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: rgba(201, 164, 92, 0.08);
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .form-feedback.show {
+      display: block;
+    }
+
+    .form-feedback-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 42px;
+      color: var(--text-dim);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-inner a:hover {
+      color: var(--gold);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(5, 4, 5, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: min(100%, 720px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 4;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 9, 10, 0.72);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .modal-media {
+      aspect-ratio: 16 / 8.8;
+      overflow: hidden;
+      background: #100f11;
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-content {
+      padding: 26px 28px 30px;
+    }
+
+    .modal-content h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.9rem;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .modal-content p {
+      color: var(--text-muted);
+      margin: 0 0 18px;
+      font-size: 0.96rem;
+    }
+
+    .modal-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      margin: 0 0 24px;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--border);
+      list-style: none;
+    }
+
+    .modal-list li {
+      font-size: 0.88rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex: none;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-wrap {
+        justify-self: start;
+        max-width: 390px;
+      }
+
+      .service-row {
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        gap: 14px 18px;
+      }
+
+      .service-desc {
+        grid-column: 2 / -1;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: grid;
+      }
+
+      .work-grid,
+      .field-row,
+      .modal-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-arrow {
+        display: none;
+      }
+
+      .service-row {
+        grid-template-columns: 40px minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="nav-wrap" id="navWrap">
+    <header class="container">
+      <nav aria-label="Primary Navigation">
+        <a href="#top" class="brand">
+          <span class="brand-mark">KS</span>
+          <span class="brand-name">Khushal Sharma</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+        </ul>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Start a Project</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Digital Marketing · Video Production · Direction</p>
+          <h1>
+            Khushal Sharma
+            <span>Creative Growth.</span>
+          </h1>
+          <p class="hero-copy">
+            I partner with brands and businesses full-time to lead digital marketing, shoot high-impact promotional videos, deliver crisp edits, and manage creative teams from first brief to final launch.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary" id="heroContactBtn">Start a Project</a>
+            <a href="#work" class="btn btn-ghost" id="heroWorkBtn">Explore Capabilities</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <strong>Full-Time</strong>
+              <span>Dedicated Execution</span>
+            </div>
+            <div class="meta-item">
+              <strong>End-to-End</strong>
+              <span>Shoot, Edit &amp; Promote</span>
+            </div>
+            <div class="meta-item">
+              <strong>Team Lead</strong>
+              <span>Creative Coordination</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portrait-wrap">
+          <div class="portrait-frame">
+            <img src="./assets/profile.jpg" alt="Portrait of Khushal Sharma" />
+            <div class="portrait-caption">
+              <div>
+                <strong>Khushal Sharma</strong>
+                <span>Marketing &amp; Production</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discipline Ribbon -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span class="ribbon-item">Digital Marketing</span>
+        <span class="ribbon-item">Promotional Video Shoots</span>
+        <span class="ribbon-item">Video Editing &amp; Grading</span>
+        <span class="ribbon-item">Team Management</span>
+        <span class="ribbon-item">Brand Campaigns</span>
+        <span class="ribbon-item">Social Media Growth</span>
+        <span class="ribbon-item">Digital Marketing</span>
+        <span class="ribbon-item">Promotional Video Shoots</span>
+        <span class="ribbon-item">Video Editing &amp; Grading</span>
+        <span class="ribbon-item">Team Management</span>
+        <span class="ribbon-item">Brand Campaigns</span>
+        <span class="ribbon-item">Social Media Growth</span>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container about-grid reveal">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 class="section-title">One creative lead from strategy to final cut.</h2>
+        </div>
+        <div class="about-text">
+          <p>
+            Most brands juggle separate marketers, camera crews, and editors — losing speed, consistency, and vision in the handoffs. I bridge all of it under one clear direction.
+          </p>
+          <p>
+            Whether it is planning full-time digital marketing campaigns, directing promotional video shoots, crafting sharp edits built for audience retention, or managing a team to ship work on deadline, my focus stays simple: make the brand look sharper and perform stronger.
+          </p>
+          <div class="focus-tags">
+            <span class="tag">Full-Time Campaigns</span>
+            <span class="tag">Reels &amp; Promo Ads</span>
+            <span class="tag">Color Grading</span>
+            <span class="tag">Content Direction</span>
+            <span class="tag">Crew &amp; Editor Management</span>
+            <span class="tag">On-Time Delivery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services-section">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Services</p>
+            <h2 class="section-title">What I bring to the table.</h2>
+          </div>
+          <p class="section-sub">
+            Available for full-time roles, brand retainers, and end-to-end promotional campaign leadership.
+          </p>
+        </div>
+
+        <div class="services-list">
+          <div class="service-row">
+            <span class="service-num">01</span>
+            <h3 class="service-name">Digital Marketing</h3>
+            <p class="service-desc">
+              Campaign planning, social media positioning, content calendars, paid promotion coordination, and growth-focused storytelling designed to turn attention into inquiries.
+            </p>
+            <button class="service-arrow" data-open-modal="marketing" aria-label="View Digital Marketing details">→</button>
+          </div>
+
+          <div class="service-row">
+            <span class="service-num">02</span>
+            <h3 class="service-name">Promotional Video Shoots</h3>
+            <p class="service-desc">
+              Concepting, shot-listing, lighting direction, and on-set execution for brand promos, product launches, business profiles, and vertical Reels tailored for modern feeds.
+            </p>
+            <button class="service-arrow" data-open-modal="shoots" aria-label="View Promotional Video Shoots details">→</button>
+          </div>
+
+          <div class="service-row">
+            <span class="service-num">03</span>
+            <h3 class="service-name">Video Editing &amp; Post</h3>
+            <p class="service-desc">
+              Fast-paced commercial cuts, rhythmic transitions, clean typography overlays, color grading, and balanced sound design exported crisp for every platform.
+            </p>
+            <button class="service-arrow" data-open-modal="editing" aria-label="View Video Editing details">→</button>
+          </div>
+
+          <div class="service-row">
+            <span class="service-num">04</span>
+            <h3 class="service-name">Team Management</h3>
+            <p class="service-desc">
+              Leading shooters, editors, designers, and social coordinators with clear briefs, realistic timelines, quality reviews, and calm execution under launch pressure.
+            </p>
+            <button class="service-arrow" data-open-modal="management" aria-label="View Team Management details">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work / Capabilities Showcase -->
+    <section id="work">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Selected Focus</p>
+            <h2 class="section-title">Areas of execution.</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter showcase">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="marketing">Marketing</button>
+            <button class="filter-btn" data-filter="shoots">Shoots</button>
+            <button class="filter-btn" data-filter="editing">Editing</button>
+            <button class="filter-btn" data-filter="management">Management</button>
+          </div>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <button class="work-card" data-category="marketing" data-open-modal="marketing">
+            <div class="work-img">
+              <img src="./assets/marketing.jpg" alt="Digital marketing campaign planning showcase" />
+            </div>
+            <div class="work-body">
+              <div class="work-cat">Digital Marketing</div>
+              <h3>Brand Growth &amp; Campaign Rollouts</h3>
+              <p>Structured content strategies, promotional pushes, and platform positioning that keep your brand visible and converting.</p>
+              <span class="work-link">View scope →</span>
+            </div>
+          </button>
+
+          <button class="work-card" data-category="shoots" data-open-modal="shoots">
+            <div class="work-img">
+              <img src="./assets/shoot.jpg" alt="Cinema camera rig for promotional video shoots" />
+            </div>
+            <div class="work-body">
+              <div class="work-cat">Production</div>
+              <h3>Promotional Video Shoots</h3>
+              <p>From creative concept and shot lists to on-location gimbal capture, lighting, and brand-first visual direction.</p>
+              <span class="work-link">View scope →</span>
+            </div>
+          </button>
+
+          <button class="work-card" data-category="editing" data-open-modal="editing">
+            <div class="work-img">
+              <img src="./assets/editing.jpg" alt="Dark video editing and color grading workstation" />
+            </div>
+            <div class="work-body">
+              <div class="work-cat">Post-Production</div>
+              <h3>Commercial Edits &amp; Color Grading</h3>
+              <p>Retention-first pacing, moody cinematic color grades, clean captions, and crisp audio mastering for Reels and ads.</p>
+              <span class="work-link">View scope →</span>
+            </div>
+          </button>
+
+          <button class="work-card" data-category="management" data-open-modal="management">
+            <div class="work-img">
+              <img src="./assets/team.jpg" alt="Creative production planning and storyboards table" />
+            </div>
+            <div class="work-body">
+              <div class="work-cat">Leadership</div>
+              <h3>Creative Team &amp; Workflow Management</h3>
+              <p>Aligning writers, videographers, editors, and marketing teams with structured sprints, reviews, and dependable delivery.</p>
+              <span class="work-link">View scope →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+      <div class="container reveal">
+        <p class="eyebrow">Workflow</p>
+        <h2 class="section-title">How we move from idea to impact.</h2>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="step-index">STEP 01</span>
+            <h3>Brief &amp; Strategy</h3>
+            <p>Understand your audience, offer, and goals so every shoot and campaign has a clear purpose before rolling.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-index">STEP 02</span>
+            <h3>Plan &amp; Shoot</h3>
+            <p>Build shot lists, align the crew, manage timelines on set, and capture intentional, high-converting visuals.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-index">STEP 03</span>
+            <h3>Edit &amp; Polish</h3>
+            <p>Shape the story with sharp pacing, clean typography, color grading, and crisp audio ready for mobile feeds.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-index">STEP 04</span>
+            <h3>Publish &amp; Optimize</h3>
+            <p>Launch across digital channels, coordinate the team for consistency, and refine creative based on response.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container reveal">
+        <div class="contact-card">
+          <div>
+            <p class="eyebrow">Get In Touch</p>
+            <h2 class="section-title">Let's build something sharp together.</h2>
+            <p class="section-sub">
+              Open for full-time opportunities, promotional shoots, editing collaborations, and managing creative marketing teams.
+            </p>
+
+            <div class="contact-details">
+              <div class="detail-row">
+                <small>Email</small>
+                <span>your-email@example.com</span>
+              </div>
+              <div class="detail-row">
+                <small>Phone / WhatsApp</small>
+                <span>+91 XXXXX XXXXX</span>
+              </div>
+              <div class="detail-row">
+                <small>Instagram / Social</small>
+                <span>@yourhandle</span>
+              </div>
+            </div>
+            <p class="form-note">Available for full-time roles, brand retainers &amp; promotional productions.</p>
+          </div>
+
+          <form id="inquiryForm" novalidate>
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="senderName">Your Name</label>
+                <input id="senderName" type="text" placeholder="Enter your name" required />
+              </div>
+              <div>
+                <label class="field-label" for="senderContact">Email or WhatsApp</label>
+                <input id="senderContact" type="text" placeholder="email@brand.com or phone" required />
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">What do you need help with?</label>
+              <div class="service-chips" id="serviceChips">
+                <button type="button" class="chip-btn selected" data-service="Digital Marketing">Digital Marketing</button>
+                <button type="button" class="chip-btn" data-service="Video Shoot">Video Shoot</button>
+                <button type="button" class="chip-btn" data-service="Video Editing">Video Editing</button>
+                <button type="button" class="chip-btn" data-service="Team Management">Team Management</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="projectBrief">Project Details</label>
+              <textarea id="projectBrief" placeholder="Tell me about your brand, campaign goal, or role..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn">Prepare Inquiry Brief</button>
+
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite">
+              <div id="feedbackText"></div>
+              <div class="form-feedback-actions">
+                <button type="button" class="btn btn-ghost" id="copyBriefBtn" style="padding:8px 16px;font-size:0.8rem;">Copy Brief</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Khushal Sharma. All rights reserved.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      <div class="modal-media">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <p class="eyebrow" id="modalEyebrow" style="margin-bottom:8px;"></p>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <ul class="modal-list" id="modalList"></ul>
+        <a href="#contact" class="btn btn-primary" id="modalCta">Discuss This Service</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const navWrap = document.getElementById('navWrap');
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      window.addEventListener('scroll', () => {
+        navWrap.classList.toggle('scrolled', window.scrollY > 24);
+      }, { passive: true });
+
+      menuBtn.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(el => io.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('visible'));
+      }
+
+      // Filter buttons
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const workCards = document.querySelectorAll('.work-card');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          workCards.forEach(card => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      // Modal data
+      const modalData = {
+        marketing: {
+          eyebrow: 'Digital Marketing',
+          title: 'Brand Growth & Campaign Rollouts',
+          img: './assets/marketing.jpg',
+          desc: 'Full-time digital marketing built around clear messaging, consistent creative, and measurable promotional execution across social platforms.',
+          items: [
+            'Campaign strategy & calendars',
+            'Social media positioning',
+            'Promotional launch planning',
+            'Creative brief & ad direction',
+            'Audience engagement focus',
+            'Performance-oriented reviews'
+          ]
+        },
+        shoots: {
+          eyebrow: 'Video Production',
+          title: 'Promotional Video Shoots',
+          img: './assets/shoot.jpg',
+          desc: 'End-to-end shoot direction designed to capture crisp, cinematic visuals that hold attention on Instagram Reels, YouTube, and brand pages.',
+          items: [
+            'Concept & visual storyboards',
+            'Location & lighting direction',
+            'Product & brand promo shoots',
+            'Vertical & widescreen framing',
+            'On-set crew coordination',
+            'B-roll & hero shot planning'
+          ]
+        },
+        editing: {
+          eyebrow: 'Post-Production',
+          title: 'Commercial Edits & Color Grading',
+          img: './assets/editing.jpg',
+          desc: 'Clean, modern video editing crafted for retention — combining strong pacing, intentional transitions, balanced audio, and consistent color.',
+          items: [
+            'Reels, Shorts & promo ads',
+            'Beat-synced rhythmic cuts',
+            'Cinematic color grading',
+            'Clean captions & titles',
+            'Audio cleanup & mixing',
+            'Multi-platform export specs'
+          ]
+        },
+        management: {
+          eyebrow: 'Leadership',
+          title: 'Creative Team & Workflow Management',
+          img: './assets/team.jpg',
+          desc: 'Keeping shoots, edits, and digital campaigns running smoothly by aligning people, deadlines, and creative standards under one roof.',
+          items: [
+            'Role & task delegation',
+            'Production schedule tracking',
+            'Quality review checkpoints',
+            'Editor & shooter coordination',
+            'Clear stakeholder updates',
+            'Consistent launch cadence'
+          ]
+        }
+      };
+
+      const modal = document.getElementById('detailModal');
+      const modalImg = document.getElementById('modalImg');
+      const modalEyebrow = document.getElementById('modalEyebrow');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalList = document.getElementById('modalList');
+      const modalClose = document.getElementById('modalClose');
+      const modalCta = document.getElementById('modalCta');
+
+      function openModal(key) {
+        const d = modalData[key];
+        if (!d) return;
+        modalEyebrow.textContent = d.eyebrow;
+        modalTitle.textContent = d.title;
+        modalDesc.textContent = d.desc;
+        modalImg.src = d.img;
+        modalImg.alt = d.title;
+        modalList.innerHTML = d.items.map(item => `<li>${item}</li>`).join('');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach(el => {
+        el.addEventListener('click', () => openModal(el.dataset.openModal));
+      });
+      modalClose.addEventListener('click', closeModal);
+      modalCta.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // Service chips
+      const chipBtns = document.querySelectorAll('.chip-btn');
+      chipBtns.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chip.classList.toggle('selected');
+        });
+      });
+
+      // Form handler
+      const form = document.getElementById('inquiryForm');
+      const feedback = document.getElementById('formFeedback');
+      const feedbackText = document.getElementById('feedbackText');
+      const copyBtn = document.getElementById('copyBriefBtn');
+      let latestBrief = '';
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const contact = document.getElementById('senderContact').value.trim();
+        const brief = document.getElementById('projectBrief').value.trim();
+        const selected = Array.from(document.querySelectorAll('.chip-btn.selected')).map(c => c.dataset.service);
+
+        if (!name || !contact || !brief) {
+          feedbackText.textContent = 'Please fill in your name, contact detail, and a short project brief.';
+          copyBtn.style.display = 'none';
+          feedback.classList.add('show');
+          return;
+        }
+
+        const servicesLine = selected.length ? selected.join(', ') : 'General Inquiry';
+        latestBrief = `Hi Khushal,\n\nName: ${name}\nContact: ${contact}\nServices: ${servicesLine}\n\nDetails:\n${brief}`;
+        feedbackText.textContent = `Brief ready for ${name} (${servicesLine}). Copy it below and send via WhatsApp or Email!`;
+        copyBtn.style.display = 'inline-flex';
+        copyBtn.textContent = 'Copy Brief';
+        feedback.classList.add('show');
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        if (!latestBrief) return;
+        try {
+          await navigator.clipboard.writeText(latestBrief);
+          copyBtn.textContent = 'Copied!';
+        } catch {
+          copyBtn.textContent = 'Ready to copy';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
