@@ -1353,18 +1353,17 @@
             <div class="contact-details">
               <div class="detail-row">
                 <small>Email</small>
-                <span>your-email@example.com</span>
+                <a href="mailto:sharmakhushal2110@gmail.com" style="color:var(--text);transition:color .2s;">sharmakhushal2110@gmail.com</a>
               </div>
               <div class="detail-row">
-                <small>Phone / WhatsApp</small>
-                <span>+91 XXXXX XXXXX</span>
+                <small>Instagram</small>
+                <a href="https://www.instagram.com/khushal28__/" target="_blank" rel="noopener noreferrer" style="color:var(--gold);transition:opacity .2s;">@khushal28__ ↗</a>
               </div>
               <div class="detail-row">
-                <small>Instagram / Social</small>
-                <span>@yourhandle</span>
+                <small>Availability</small>
+                <span>Full-Time Roles &amp; Promotional Productions</span>
               </div>
             </div>
-            <p class="form-note">Available for full-time roles, brand retainers &amp; promotional productions.</p>
           </div>
 
           <form id="inquiryForm" novalidate>
@@ -1399,6 +1398,7 @@
             <div class="form-feedback" id="formFeedback" role="status" aria-live="polite">
               <div id="feedbackText"></div>
               <div class="form-feedback-actions">
+                <a href="mailto:sharmakhushal2110@gmail.com" class="btn btn-primary" id="emailBriefBtn" style="padding:8px 16px;font-size:0.8rem;">Send via Email</a>
                 <button type="button" class="btn btn-ghost" id="copyBriefBtn" style="padding:8px 16px;font-size:0.8rem;">Copy Brief</button>
               </div>
             </div>
@@ -1411,7 +1411,11 @@
   <footer>
     <div class="container footer-inner">
       <span>© 2026 Khushal Sharma. All rights reserved.</span>
-      <a href="#top">Back to top ↑</a>
+      <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+        <a href="mailto:sharmakhushal2110@gmail.com">Email</a>
+        <a href="https://www.instagram.com/khushal28__/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
@@ -1599,6 +1603,7 @@
       const feedback = document.getElementById('formFeedback');
       const feedbackText = document.getElementById('feedbackText');
       const copyBtn = document.getElementById('copyBriefBtn');
+      const emailBtn = document.getElementById('emailBriefBtn');
       let latestBrief = '';
 
       form.addEventListener('submit', (e) => {
@@ -1611,13 +1616,18 @@
         if (!name || !contact || !brief) {
           feedbackText.textContent = 'Please fill in your name, contact detail, and a short project brief.';
           copyBtn.style.display = 'none';
+          emailBtn.style.display = 'none';
           feedback.classList.add('show');
           return;
         }
 
         const servicesLine = selected.length ? selected.join(', ') : 'General Inquiry';
         latestBrief = `Hi Khushal,\n\nName: ${name}\nContact: ${contact}\nServices: ${servicesLine}\n\nDetails:\n${brief}`;
-        feedbackText.textContent = `Brief ready for ${name} (${servicesLine}). Copy it below and send via WhatsApp or Email!`;
+        const subject = encodeURIComponent(`Inquiry: ${servicesLine} — ${name}`);
+        const body = encodeURIComponent(latestBrief);
+        emailBtn.href = `mailto:sharmakhushal2110@gmail.com?subject=${subject}&body=${body}`;
+        emailBtn.style.display = 'inline-flex';
+        feedbackText.textContent = `Brief ready for ${name} (${servicesLine}). Send it directly via Email or copy it for Instagram DM!`;
         copyBtn.style.display = 'inline-flex';
         copyBtn.textContent = 'Copy Brief';
         feedback.classList.add('show');
