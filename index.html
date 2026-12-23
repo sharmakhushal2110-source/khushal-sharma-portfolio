@@ -53,14 +53,116 @@
     body {
       margin: 0;
       font-family: var(--sans);
-      background:
-        radial-gradient(ellipse 68% 42% at 82% 8%, rgba(94, 29, 40, 0.24), transparent 64%),
-        radial-gradient(ellipse 52% 38% at 12% 72%, rgba(94, 29, 40, 0.12), transparent 68%),
-        var(--bg);
+      background: #080708;
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Cinematic ambient studio backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% -10%, rgba(110, 29, 44, 0.26), transparent 62%),
+        linear-gradient(180deg, #090709 0%, #0b080a 42%, #080608 100%);
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      -webkit-filter: blur(95px);
+      will-change: transform, opacity;
+    }
+
+    .orb-burgundy {
+      width: min(68vw, 820px);
+      height: min(68vw, 820px);
+      top: -18%;
+      right: -12%;
+      background: radial-gradient(circle, rgba(132, 31, 49, 0.56) 0%, rgba(94, 29, 40, 0.24) 48%, transparent 72%);
+      animation: driftBurgundy 22s ease-in-out infinite alternate;
+    }
+
+    .orb-gold {
+      width: min(56vw, 660px);
+      height: min(56vw, 660px);
+      top: 30%;
+      left: -16%;
+      background: radial-gradient(circle, rgba(201, 164, 92, 0.20) 0%, rgba(168, 120, 56, 0.08) 48%, transparent 74%);
+      animation: driftGold 26s ease-in-out infinite alternate;
+    }
+
+    .orb-crimson {
+      width: min(62vw, 760px);
+      height: min(62vw, 760px);
+      bottom: -24%;
+      right: 12%;
+      background: radial-gradient(circle, rgba(108, 25, 42, 0.42) 0%, rgba(74, 18, 29, 0.18) 50%, transparent 72%);
+      animation: driftCrimson 24s ease-in-out infinite alternate;
+    }
+
+    .light-beam {
+      position: absolute;
+      top: -28%;
+      left: 18%;
+      width: 44vw;
+      max-width: 560px;
+      height: 150%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(201, 164, 92, 0.055) 45%,
+        rgba(164, 48, 66, 0.07) 58%,
+        transparent 100%
+      );
+      transform: rotate(24deg);
+      filter: blur(42px);
+      -webkit-filter: blur(42px);
+      animation: beamSway 20s ease-in-out infinite alternate;
+    }
+
+    .cinema-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 85% 78% at 50% 44%, transparent 38%, rgba(4, 3, 4, 0.72) 100%);
+    }
+
+    @keyframes driftBurgundy {
+      0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.92; }
+      50%  { transform: translate3d(-4%, 6%, 0) scale(1.08); opacity: 1; }
+      100% { transform: translate3d(-8%, 2%, 0) scale(0.96); opacity: 0.85; }
+    }
+
+    @keyframes driftGold {
+      0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+      50%  { transform: translate3d(8%, -5%, 0) scale(1.1); opacity: 1; }
+      100% { transform: translate3d(12%, 4%, 0) scale(0.98); opacity: 0.78; }
+    }
+
+    @keyframes driftCrimson {
+      0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+      100% { transform: translate3d(-6%, -7%, 0) scale(1.12); opacity: 1; }
+    }
+
+    @keyframes beamSway {
+      0%   { transform: rotate(22deg) translate3d(-6%, 0, 0); opacity: 0.65; }
+      100% { transform: rotate(27deg) translate3d(8%, 0, 0); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb, .light-beam { animation: none; }
     }
 
     img {
@@ -82,16 +184,17 @@
       margin-inline: auto;
     }
 
-    /* Subtle filmic grain texture */
+    /* Organic analog film grain overlay */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 999;
-      opacity: 0.025;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.55px, transparent 0.55px);
-      background-size: 4px 4px;
+      opacity: 0.042;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
     }
 
     /* Typography */
@@ -511,7 +614,7 @@
 
     /* Services */
     .services-section {
-      background: linear-gradient(180deg, transparent, rgba(21, 19, 22, 0.6) 18%, rgba(21, 19, 22, 0.6) 82%, transparent);
+      background: linear-gradient(180deg, transparent, rgba(16, 12, 15, 0.30) 18%, rgba(16, 12, 15, 0.30) 82%, transparent);
     }
 
     .section-head {
@@ -620,8 +723,11 @@
     }
 
     .work-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(20, 17, 21, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 242, 236, 0.10);
+      box-shadow: inset 0 1px 0 rgba(245, 242, 236, 0.05), 0 16px 40px rgba(0, 0, 0, 0.32);
       border-radius: var(--radius);
       overflow: hidden;
       cursor: pointer;
@@ -630,12 +736,13 @@
       text-align: left;
       padding: 0;
       color: inherit;
-      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
     }
 
     .work-card:hover {
       transform: translateY(-5px);
-      border-color: rgba(201, 164, 92, 0.36);
+      border-color: rgba(201, 164, 92, 0.42);
+      box-shadow: inset 0 1px 0 rgba(245, 242, 236, 0.09), 0 26px 56px rgba(0, 0, 0, 0.48);
     }
 
     .work-card.hidden {
@@ -740,9 +847,13 @@
     /* Contact */
     .contact-card {
       background:
-        radial-gradient(ellipse 65% 80% at 0% 0%, rgba(94, 29, 40, 0.28), transparent 60%),
-        var(--surface);
-      border: 1px solid var(--border);
+        radial-gradient(ellipse 68% 82% at 0% 0%, rgba(120, 30, 46, 0.34), transparent 62%),
+        radial-gradient(ellipse 56% 68% at 100% 100%, rgba(201, 164, 92, 0.10), transparent 65%),
+        rgba(18, 15, 19, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(245, 242, 236, 0.11);
+      box-shadow: inset 0 1px 0 rgba(245, 242, 236, 0.06), 0 32px 72px rgba(0, 0, 0, 0.45);
       border-radius: 22px;
       padding: clamp(28px, 5vw, 58px);
       display: grid;
@@ -1080,7 +1191,7 @@
 
     /* Edited Reels Showcase */
     .reels-section {
-      background: linear-gradient(180deg, transparent, rgba(21, 19, 22, 0.55) 14%, rgba(21, 19, 22, 0.55) 86%, transparent);
+      background: linear-gradient(180deg, transparent, rgba(16, 12, 15, 0.34) 14%, rgba(16, 12, 15, 0.34) 86%, transparent);
     }
 
     .reels-grid {
@@ -1094,8 +1205,11 @@
       flex: 0 1 340px;
       width: 100%;
       max-width: 356px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(20, 17, 21, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 242, 236, 0.10);
+      box-shadow: inset 0 1px 0 rgba(245, 242, 236, 0.05), 0 18px 44px rgba(0, 0, 0, 0.36);
       border-radius: 16px;
       overflow: hidden;
       display: flex;
@@ -1105,8 +1219,8 @@
 
     .reel-card:hover {
       transform: translateY(-5px);
-      border-color: rgba(201, 164, 92, 0.38);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      border-color: rgba(201, 164, 92, 0.42);
+      box-shadow: inset 0 1px 0 rgba(245, 242, 236, 0.09), 0 28px 64px rgba(0, 0, 0, 0.54);
     }
 
     .reel-top {
@@ -1170,6 +1284,13 @@
   </style>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-burgundy"></div>
+    <div class="ambient-orb orb-gold"></div>
+    <div class="ambient-orb orb-crimson"></div>
+    <div class="light-beam"></div>
+    <div class="cinema-vignette"></div>
+  </div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Header -->
