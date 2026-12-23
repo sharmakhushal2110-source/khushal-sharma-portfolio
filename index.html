@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Khushal Sharma — Digital Marketing, Video Production &amp; Team Management</title>
   <meta name="description" content="Personal portfolio of Khushal Sharma — full-time digital marketing specialist, promotional video director, editor, and creative team manager." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Khushal Sharma — Digital Marketing &amp; Video Production" />
+  <meta property="og:description" content="Full-time digital marketing, promotional video shoots, commercial editing, and creative team management. Explore selected reels and work." />
+  <meta property="og:url" content="https://sharmakhushal2110-source.github.io/khushal-sharma-portfolio/" />
+  <meta property="og:image" content="https://sharmakhushal2110-source.github.io/khushal-sharma-portfolio/assets/profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Khushal Sharma — Digital Marketing &amp; Video Production" />
+  <meta name="twitter:description" content="Digital marketing, promotional video shoots, video editing, and creative team management." />
+  <meta name="twitter:image" content="https://sharmakhushal2110-source.github.io/khushal-sharma-portfolio/assets/profile.jpg" />
+  <link rel="canonical" href="https://sharmakhushal2110-source.github.io/khushal-sharma-portfolio/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23230d12' stroke='%23c9a45c' stroke-width='2'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='24' fill='%23c9a45c' text-anchor='middle' letter-spacing='1'%3EKS%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #0a090a;
@@ -1054,9 +1065,112 @@
         grid-template-columns: 40px minmax(0, 1fr);
       }
     }
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--burgundy), var(--gold));
+      z-index: 200;
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* Edited Reels Showcase */
+    .reels-section {
+      background: linear-gradient(180deg, transparent, rgba(21, 19, 22, 0.55) 14%, rgba(21, 19, 22, 0.55) 86%, transparent);
+    }
+
+    .reels-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .reel-card {
+      flex: 0 1 340px;
+      width: 100%;
+      max-width: 356px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .reel-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(201, 164, 92, 0.38);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .reel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 9, 10, 0.55);
+    }
+
+    .reel-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .reel-ext {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      transition: color 0.2s var(--ease);
+    }
+
+    .reel-ext:hover {
+      color: var(--gold);
+    }
+
+    .reel-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      background: #0d0c0e;
+      overflow: hidden;
+    }
+
+    .reel-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+
+    .reels-cta {
+      margin-top: 42px;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .reel-card {
+        flex: 1 1 100%;
+        max-width: 390px;
+      }
+
+      .reel-frame-wrap {
+        height: 520px;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Header -->
   <div class="nav-wrap" id="navWrap">
@@ -1071,6 +1185,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#work">Work</a></li>
+          <li><a href="#reels">Reels</a></li>
           <li><a href="#process">Process</a></li>
           <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
         </ul>
@@ -1088,6 +1203,7 @@
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#work">Work</a>
+      <a href="#reels">Reels</a>
       <a href="#process">Process</a>
       <a href="#contact">Start a Project</a>
     </div>
@@ -1308,6 +1424,107 @@
       </div>
     </section>
 
+    <!-- Edited Reels Showcase -->
+    <section id="reels" class="reels-section">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Real Work · Instagram Reels</p>
+            <h2 class="section-title">Selected edited reels.</h2>
+          </div>
+          <p class="section-sub">
+            A live selection of promotional shoots, pacing cuts, and edits directly from Instagram.
+          </p>
+        </div>
+
+        <div class="reels-grid">
+          <article class="reel-card">
+            <div class="reel-top">
+              <span class="reel-label">Reel 01</span>
+              <a class="reel-ext" href="https://www.instagram.com/reel/DYwC6B_JxxV/" target="_blank" rel="noopener noreferrer">Open on Instagram ↗</a>
+            </div>
+            <div class="reel-frame-wrap">
+              <iframe
+                src="https://www.instagram.com/reel/DYwC6B_JxxV/embed/"
+                title="Edited Reel 01 by Khushal Sharma"
+                loading="lazy"
+                scrolling="no"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+          </article>
+
+          <article class="reel-card">
+            <div class="reel-top">
+              <span class="reel-label">Reel 02</span>
+              <a class="reel-ext" href="https://www.instagram.com/reel/DgcCEmeT14R/" target="_blank" rel="noopener noreferrer">Open on Instagram ↗</a>
+            </div>
+            <div class="reel-frame-wrap">
+              <iframe
+                src="https://www.instagram.com/reel/DgcCEmeT14R/embed/"
+                title="Edited Reel 02 by Khushal Sharma"
+                loading="lazy"
+                scrolling="no"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+          </article>
+
+          <article class="reel-card">
+            <div class="reel-top">
+              <span class="reel-label">Reel 03</span>
+              <a class="reel-ext" href="https://www.instagram.com/reel/Dcirz_hADKe/" target="_blank" rel="noopener noreferrer">Open on Instagram ↗</a>
+            </div>
+            <div class="reel-frame-wrap">
+              <iframe
+                src="https://www.instagram.com/reel/Dcirz_hADKe/embed/"
+                title="Edited Reel 03 by Khushal Sharma"
+                loading="lazy"
+                scrolling="no"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+          </article>
+
+          <article class="reel-card">
+            <div class="reel-top">
+              <span class="reel-label">Reel 04</span>
+              <a class="reel-ext" href="https://www.instagram.com/reel/DgiIBTgzf7Q/" target="_blank" rel="noopener noreferrer">Open on Instagram ↗</a>
+            </div>
+            <div class="reel-frame-wrap">
+              <iframe
+                src="https://www.instagram.com/reel/DgiIBTgzf7Q/embed/"
+                title="Edited Reel 04 by Khushal Sharma"
+                loading="lazy"
+                scrolling="no"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+          </article>
+
+          <article class="reel-card">
+            <div class="reel-top">
+              <span class="reel-label">Reel 05</span>
+              <a class="reel-ext" href="https://www.instagram.com/reel/DgccIDcRhhL/" target="_blank" rel="noopener noreferrer">Open on Instagram ↗</a>
+            </div>
+            <div class="reel-frame-wrap">
+              <iframe
+                src="https://www.instagram.com/reel/DgccIDcRhhL/embed/"
+                title="Edited Reel 05 by Khushal Sharma"
+                loading="lazy"
+                scrolling="no"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+          </article>
+        </div>
+
+        <div class="reels-cta">
+          <a href="https://www.instagram.com/khushal28__/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">See More on @khushal28__ ↗</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Process -->
     <section id="process">
       <div class="container reveal">
@@ -1439,11 +1656,15 @@
   <script>
     (function () {
       const navWrap = document.getElementById('navWrap');
+      const scrollProgress = document.getElementById('scrollProgress');
       const menuBtn = document.getElementById('menuBtn');
       const mobileDrawer = document.getElementById('mobileDrawer');
 
       window.addEventListener('scroll', () => {
         navWrap.classList.toggle('scrolled', window.scrollY > 24);
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+        scrollProgress.style.width = `${pct}%`;
       }, { passive: true });
 
       menuBtn.addEventListener('click', () => {
